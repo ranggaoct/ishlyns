@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "title": "Rangkai — Guides and digital tools for growing businesses",
+    "description": "Free guides, tutorials and reviews, plus templates, ebooks and apps to help you grow your business."
+  },
+  "nav": {
+    "home": "Home",
+    "guides": "Guides",
+    "products": "Products",
+    "about": "About",
+    "shop": "Shop tools",
+    "menu": "Menu",
+    "close": "Close menu",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "hero": {
+    "new": "New",
+    "titleBefore": "Learn the skill. Get the tool.",
+    "titleAccent": "Grow",
+    "titleAfter": "your business.",
+    "sub": "Practical guides in Bahasa Indonesia and English, and ready-to-use templates, ebooks and apps when you want to move faster.",
+    "ctaRead": "Start reading",
+    "ctaBrowse": "Browse products",
+    "mono": "Free guides · Paid tools · Checkout via Lynk.id, Gumroad, Whop"
+  },
+  "footer": {
+    "tagline": "Read, learn, then buy. Guides and tools for small businesses.",
+    "explore": "Explore",
+    "company": "Company",
+    "legal": "Legal",
+    "contact": "Contact",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "disclaimer": "Disclaimer",
+    "affiliate": "Affiliate disclosure",
+    "affiliateNotice": "Some links on this site are affiliate links. If you buy through them we may earn a commission at no extra cost to you.",
+    "rights": "All rights reserved."
+  },
+  "common": {
+    "comingNext": "Section built in Phase 3"
+  }
+}

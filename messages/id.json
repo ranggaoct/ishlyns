@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "title": "Rangkai — Panduan dan alat digital untuk usaha yang tumbuh",
+    "description": "Panduan, tutorial dan ulasan gratis, plus template, ebook dan aplikasi untuk membantu usahamu berkembang."
+  },
+  "nav": {
+    "home": "Beranda",
+    "guides": "Panduan",
+    "products": "Produk",
+    "about": "Tentang",
+    "shop": "Belanja alat",
+    "menu": "Menu",
+    "close": "Tutup menu",
+    "language": "Bahasa",
+    "skip": "Langsung ke konten"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem"
+  },
+  "hero": {
+    "new": "Baru",
+    "titleBefore": "Kuasai ilmunya. Pakai alatnya.",
+    "titleAccent": "Besarkan",
+    "titleAfter": "usahamu.",
+    "sub": "Panduan praktis dalam Bahasa Indonesia dan Inggris, plus template, ebook dan aplikasi siap pakai saat kamu ingin bergerak lebih cepat.",
+    "ctaRead": "Mulai membaca",
+    "ctaBrowse": "Lihat produk",
+    "mono": "Panduan gratis · Alat berbayar · Checkout via Lynk.id, Gumroad, Whop"
+  },
+  "footer": {
+    "tagline": "Baca, pelajari, lalu beli. Panduan dan alat untuk usaha kecil.",
+    "explore": "Jelajahi",
+    "company": "Perusahaan",
+    "legal": "Legal",
+    "contact": "Kontak",
+    "privacy": "Kebijakan privasi",
+    "terms": "Syarat penggunaan",
+    "disclaimer": "Penafian",
+    "affiliate": "Pengungkapan afiliasi",
+    "affiliateNotice": "Beberapa tautan di situs ini adalah tautan afiliasi. Jika kamu membeli lewat tautan tersebut, kami mungkin mendapat komisi tanpa biaya tambahan untukmu.",
+    "rights": "Hak cipta dilindungi."
+  },
+  "common": {
+    "comingNext": "Bagian ini dibangun di Fase 3"
+  }
+}
