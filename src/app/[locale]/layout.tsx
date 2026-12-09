@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { locale as rootLocale } from "next/root-params";
 import { Footer } from "@/components/site/footer";
 import { PillNav } from "@/components/site/pill-nav";
 import { ThemeProvider } from "@/components/site/theme-provider";
@@ -15,8 +14,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await rootLocale();
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
     metadataBase: new URL(siteUrl),
@@ -42,8 +43,9 @@ export const viewport: Viewport = {
 
 export default async function LocaleLayout({
   children,
+  params,
 }: LayoutProps<"/[locale]">) {
-  const locale = await rootLocale();
+  const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (

@@ -11,9 +11,29 @@ type ThemeChoice = (typeof order)[number];
 
 const noop = () => () => {};
 
-/** Cycles System → Light → Dark. The icon shows the current choice. */
+type Labels = Record<"label" | ThemeChoice, string>;
+
+/** Public site version: labels come from next-intl. */
 export function ThemeToggle({ className }: { className?: string }) {
   const t = useTranslations("theme");
+  const labels: Labels = {
+    label: t("label"),
+    system: t("system"),
+    light: t("light"),
+    dark: t("dark"),
+  };
+  return <ThemeToggleBase labels={labels} className={className} />;
+}
+
+/** Cycles System → Light → Dark. The icon shows the current choice. */
+export function ThemeToggleBase({
+  labels,
+  className,
+}: {
+  labels: Labels;
+  className?: string;
+}) {
+  const t = (key: keyof Labels) => labels[key];
   const { theme, setTheme } = useTheme();
   // The stored theme is only known on the client; render a neutral icon on
   // the server to avoid a hydration mismatch.
