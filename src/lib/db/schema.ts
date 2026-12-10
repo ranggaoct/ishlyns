@@ -303,6 +303,8 @@ export const readinessChecks = pgTable("readiness_checks", {
   status: checkStatus("status").notNull(),
   detail: text("detail").notNull().default(""),
   fixUrl: text("fix_url"),
+  /** Raw numbers behind a check (e.g. the latest LCP/CLS measurement). */
+  measurement: jsonb("measurement").$type<Record<string, unknown>>(),
   checkedAt: timestamp("checked_at", { withTimezone: true })
     .defaultNow()
     .notNull(),

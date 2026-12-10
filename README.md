@@ -5,7 +5,7 @@ an admin CMS and built-in Google AdSense readiness tools. Built with Next.js
 (App Router, Cache Components), Tailwind CSS v4, next-intl and next-themes, and
 deployed on Vercel.
 
-> Status: **Phase 4 — admin CMS.** Later phases add AdSense tooling, the dashboard and tests. A full setup and deploy guide arrives in Phase 8.
+> Status: **Phase 5 — AdSense tooling.** Later phases add the dashboard and tests. A full setup and deploy guide arrives in Phase 8.
 
 ## Local development
 
@@ -79,6 +79,30 @@ Ad slots render nothing until AdSense is approved and a slot has an ad unit ID.
 To see the reserved slots while developing, they show automatically under
 `pnpm dev`; for a production build run both `build` and `start` with
 `AD_PLACEHOLDERS=1`. Never set it on Vercel Production.
+
+## AdSense
+
+- **Ad slots** (`/admin/ad-slots`): switch each slot on or off and set its ad
+  unit ID. Positions are fixed in code, so forbidden placements (above the hero,
+  above an article's H1, between price and buy button, on legal pages…) can't
+  be created. Changes apply on the next request, no deploy needed.
+- **Readiness** (`/admin/readiness`): 11 checks, run on demand and daily at
+  02:00 UTC by Vercel Cron (`vercel.json` → `/api/cron/readiness`, which needs
+  `Authorization: Bearer $CRON_SECRET`; Vercel adds it when `CRON_SECRET` is
+  set). Word-count thresholds are our own guardrails, not Google rules.
+  "Request AdSense review" unlocks only when every blocking check passes.
+- **Publisher ID** is set on the readiness page. It drives the AdSense script
+  and `google-adsense-account` meta tag on every public page, and `/ads.txt`.
+- **Consent**: with consent on, Google consent mode starts as denied for
+  EEA/UK/Swiss visitors. Publish a GDPR message in AdSense › Privacy &
+  messaging; the AdSense tag then shows Google's certified CMP.
+- **Speed check**: set `PSI_API_KEY` to measure with PageSpeed Insights, or
+  have CI post Lighthouse numbers:
+  `curl -X POST $SITE/api/readiness/speed -H "authorization: Bearer $CRON_SECRET" -H "content-type: application/json" -d '{"lcpMs":1800,"cls":0.02}'`
+- On a protected Preview deployment the checker can't fetch the live pages; it
+  says so in the result and falls back to what the code guarantees.
+- Also generated: `/sitemap.xml` (both languages, hreflang alternates),
+  `/robots.txt` and brand-colour Open Graph images.
 
 ## Screenshots
 

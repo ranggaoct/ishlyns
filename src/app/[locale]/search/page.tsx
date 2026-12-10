@@ -1,6 +1,7 @@
+import { AdSlot } from "@/components/site/ad-slot";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 import type { AppLocale } from "@/i18n/routing";
 import { ArticleCard } from "@/components/site/article-card";
 import { GridSkeleton } from "@/components/site/grid-skeleton";
@@ -157,15 +158,24 @@ async function Results({
             </span>
           </h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {articles.map((a) => {
+            {articles.map((a, i) => {
               const c = categories.find((x) => x.id === a.categoryId);
               return (
-                <ArticleCard
-                  key={a.id}
-                  article={a}
-                  locale={locale}
-                  category={c ? categoryName(c, locale) : null}
-                />
+                <Fragment key={a.id}>
+                  <ArticleCard
+                    article={a}
+                    locale={locale}
+                    category={c ? categoryName(c, locale) : null}
+                  />
+                  {/* In-feed ad after item 6; results pages only. */}
+                  {i === 5 && articles.length > 6 && (
+                    <AdSlot
+                      pageType="category"
+                      position="in_feed_after_6"
+                      className="col-span-full max-w-none"
+                    />
+                  )}
+                </Fragment>
               );
             })}
           </div>

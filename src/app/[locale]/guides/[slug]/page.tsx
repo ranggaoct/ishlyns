@@ -62,9 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: a.publishedAt.toISOString(),
       modifiedTime: a.updatedAt.toISOString(),
       authors: [a.author],
-      images: a.coverUrl
-        ? [{ url: a.coverUrl, alt: a.coverAlt ?? "" }]
-        : undefined,
+      // The image comes from opengraph-image.tsx (brand-colour card).
     },
   };
 }

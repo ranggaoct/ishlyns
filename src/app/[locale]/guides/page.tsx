@@ -61,7 +61,7 @@ async function GuideResults({
   if (!items.length) return <EmptyState title={t("empty")} />;
   return (
     <>
-      <ArticleGrid articles={items} locale={locale} />
+      <ArticleGrid articles={items} locale={locale} adPageType="category" />
       <Pagination
         page={page}
         totalPages={Math.ceil(total / PAGE_SIZE)}

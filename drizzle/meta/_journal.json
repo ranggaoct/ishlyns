@@ -15,6 +15,13 @@
       "when": 1796867707245,
       "tag": "0001_draft_checkout_url",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796869937828,
+      "tag": "0002_readiness_measurement",
+      "breakpoints": true
     }
   ]
 }

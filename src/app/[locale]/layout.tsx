@@ -5,8 +5,10 @@ import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/site/footer";
 import { PageViewTracker } from "@/components/site/page-view-tracker";
 import { PillNav } from "@/components/site/pill-nav";
+import { ThirdPartyScripts } from "@/components/site/third-party-scripts";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { routing } from "@/i18n/routing";
+import { isValidPublisherId } from "@/lib/adsense/ads-txt";
 import { brandCss } from "@/lib/brand/color";
 import { getSettings } from "@/lib/db/queries/settings";
 import { fontVariables } from "@/lib/fonts";
@@ -31,6 +33,10 @@ export async function generateMetadata({
     description: t("description"),
     ...(settings.searchConsoleTag
       ? { verification: { google: settings.searchConsoleTag } }
+      : {}),
+    // AdSense site verification (alongside the script tag).
+    ...(isValidPublisherId(settings.publisherId)
+      ? { other: { "google-adsense-account": settings.publisherId } }
       : {}),
     alternates: {
       canonical: `/${locale}`,
@@ -84,6 +90,7 @@ export default async function LocaleLayout({
               tagline={tagline}
             />
             <PageViewTracker />
+            <ThirdPartyScripts settings={settings} />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

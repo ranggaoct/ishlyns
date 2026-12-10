@@ -1,6 +1,7 @@
 import "server-only";
 import { and, asc, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
 import { db, schema } from "../client";
+import type { AdSlot } from "../schema";
 
 /**
  * Admin reads. Never cached: the admin always sees the current rows.
@@ -126,4 +127,12 @@ export async function adminGetPage(key: string) {
 export async function adminGetSettings() {
   const [row] = await db.select().from(schema.siteSettings).limit(1);
   return row ?? null;
+}
+
+export async function adminListAdSlots(pageType: AdSlot["pageType"]) {
+  return db
+    .select()
+    .from(schema.adSlots)
+    .where(eq(schema.adSlots.pageType, pageType))
+    .orderBy(asc(schema.adSlots.label));
 }

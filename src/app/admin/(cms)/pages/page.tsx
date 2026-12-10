@@ -27,7 +27,7 @@ export default async function PagesPage() {
         title="Pages"
         description="AdSense review expects About, Contact, Privacy, Terms and Disclaimer published in both languages."
       />
-      <div className="mt-8 overflow-x-auto rounded-card border border-bd">
+      <div className="relative mt-8 overflow-x-auto rounded-card border border-bd">
         <table className="w-full min-w-[640px] text-left text-sm">
           <caption className="sr-only">Pages</caption>
           <thead className="bg-sf text-mu">

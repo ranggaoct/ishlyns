@@ -19,8 +19,9 @@ export function FilterBar({
   param: string;
   options: { value: string; label: string }[];
   current: string;
-  q: string;
-  searchLabel: string;
+  q?: string;
+  /** Omit to hide the search box. */
+  searchLabel?: string;
 }) {
   const href = (value: string) => {
     const sp = new URLSearchParams();
@@ -51,21 +52,27 @@ export function FilterBar({
           );
         })}
       </nav>
-      <form action={basePath} role="search" className="relative w-full sm:w-72">
-        {current && <input type="hidden" name={param} value={current} />}
-        <label htmlFor="admin-search" className="sr-only">
-          {searchLabel}
-        </label>
-        <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-mu" />
-        <input
-          id="admin-search"
-          name="q"
-          type="search"
-          defaultValue={q}
-          placeholder={searchLabel}
-          className={controlClasses(false, "min-h-11 rounded-full pl-10")}
-        />
-      </form>
+      {searchLabel && (
+        <form
+          action={basePath}
+          role="search"
+          className="relative w-full sm:w-72"
+        >
+          {current && <input type="hidden" name={param} value={current} />}
+          <label htmlFor="admin-search" className="sr-only">
+            {searchLabel}
+          </label>
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-mu" />
+          <input
+            id="admin-search"
+            name="q"
+            type="search"
+            defaultValue={q}
+            placeholder={searchLabel}
+            className={controlClasses(false, "min-h-11 rounded-full pl-10")}
+          />
+        </form>
+      )}
     </div>
   );
 }

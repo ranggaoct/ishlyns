@@ -79,7 +79,7 @@ export function ProductsManager({
           </button>
         </EmptyState>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-card border border-bd">
+        <div className="relative mt-6 overflow-x-auto rounded-card border border-bd">
           <table className="w-full min-w-[900px] text-left text-sm">
             <caption className="sr-only">Products</caption>
             <thead className="bg-sf text-mu">

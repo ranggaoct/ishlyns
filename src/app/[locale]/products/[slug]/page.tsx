@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: alternates(locale, { id: path, en: path }),
     openGraph: {
       title: nameOf(p, locale),
-      images: p.images[0] ? [{ url: p.images[0] }] : undefined,
+      // The image comes from opengraph-image.tsx (brand-colour card).
     },
   };
 }
