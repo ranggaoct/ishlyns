@@ -7,6 +7,7 @@ import { PageViewTracker } from "@/components/site/page-view-tracker";
 import { PillNav } from "@/components/site/pill-nav";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { routing } from "@/i18n/routing";
+import { brandCss } from "@/lib/brand/color";
 import { getSettings } from "@/lib/db/queries/settings";
 import { fontVariables } from "@/lib/fonts";
 import { siteUrl } from "@/lib/site";
@@ -20,11 +21,17 @@ export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
+  const [t, settings] = await Promise.all([
+    getTranslations({ locale, namespace: "meta" }),
+    getSettings(),
+  ]);
   return {
     metadataBase: new URL(siteUrl),
     title: { default: t("title"), template: "%s · Rangkai" },
     description: t("description"),
+    ...(settings.searchConsoleTag
+      ? { verification: { google: settings.searchConsoleTag } }
+      : {}),
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -50,17 +57,32 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const settings = await getSettings();
+  const css = brandCss(settings.brandHex, settings.headingFont);
+  const tagline = locale === "en" ? settings.taglineEn : settings.taglineId;
 
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col antialiased">
+        {/* Brand colour and heading font from settings. React hoists it into <head>. */}
+        {css && (
+          <style href="rangkai-brand" precedence="high">
+            {css}
+          </style>
+        )}
         <ThemeProvider defaultTheme={settings.defaultTheme}>
           <NextIntlClientProvider>
-            <PillNav siteName={settings.siteName} />
+            <PillNav
+              siteName={settings.siteName}
+              logoUrl={settings.logoBlobUrl}
+            />
             <main id="main" className="flex-1">
               {children}
             </main>
-            <Footer siteName={settings.siteName} />
+            <Footer
+              siteName={settings.siteName}
+              logoUrl={settings.logoBlobUrl}
+              tagline={tagline}
+            />
             <PageViewTracker />
           </NextIntlClientProvider>
         </ThemeProvider>

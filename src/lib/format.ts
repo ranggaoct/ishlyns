@@ -38,7 +38,7 @@ export function platformName(p: Pick<Product, "platform" | "checkoutUrl">) {
   const known = platformNames[p.platform];
   if (known) return known;
   try {
-    return new URL(p.checkoutUrl).hostname.replace(/^www\./, "");
+    return new URL(p.checkoutUrl ?? "").hostname.replace(/^www\./, "");
   } catch {
     return "partner site";
   }

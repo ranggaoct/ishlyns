@@ -22,7 +22,8 @@ export async function GET(
     (product.status === "published" || product.status === "scheduled") &&
     product.publishedAt &&
     product.publishedAt <= new Date();
-  if (!live || !product.checkoutUrl.startsWith("https://")) {
+  const checkoutUrl = live ? product.checkoutUrl : null;
+  if (!checkoutUrl?.startsWith("https://")) {
     return new Response("Not found", { status: 404 });
   }
 
@@ -32,9 +33,7 @@ export async function GET(
   const tierUrl = Number.isInteger(tierIndex)
     ? product.tiers?.[tierIndex]?.checkoutUrl
     : null;
-  const destination = tierUrl?.startsWith("https://")
-    ? tierUrl
-    : product.checkoutUrl;
+  const destination = tierUrl?.startsWith("https://") ? tierUrl : checkoutUrl;
   const from = url.searchParams.get("from") ?? "";
   const fromPath = from.startsWith("/") ? from : "/";
   const locale = /^\/(id|en)(\/|$)/.exec(fromPath)?.[1] as

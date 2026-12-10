@@ -1,5 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { auth, isAdminEmail } from "./index";
 
 export type Admin = {
@@ -9,6 +10,9 @@ export type Admin = {
 };
 
 async function currentAdmin(): Promise<Admin | null> {
+  // The session check is always per request; this also stops Next from
+  // trying to prerender past it (Auth.js uses crypto while decoding).
+  await connection();
   const session = await auth();
   const email = session?.user?.email;
   // Re-check the allowlist on every request: removing an email from

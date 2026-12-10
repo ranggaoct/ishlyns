@@ -4,7 +4,15 @@ import { MonoLabel } from "@/components/ui/mono-label";
 import { currentYear } from "@/lib/year";
 import { Logo } from "./logo";
 
-export async function Footer({ siteName = "Rangkai" }: { siteName?: string }) {
+export async function Footer({
+  siteName = "Rangkai",
+  logoUrl,
+  tagline,
+}: {
+  siteName?: string;
+  logoUrl?: string | null;
+  tagline?: string | null;
+}) {
   const t = await getTranslations("footer");
   const nav = await getTranslations("nav");
   const year = await currentYear();
@@ -39,9 +47,9 @@ export async function Footer({ siteName = "Rangkai" }: { siteName?: string }) {
     <footer className="mt-24 overflow-hidden border-t border-bd bg-bg">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 pt-14 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="col-span-2 max-w-xs md:col-span-1">
-          <Logo name={siteName} />
+          <Logo name={siteName} logoUrl={logoUrl} />
           <p className="mt-3 text-[15px] leading-relaxed text-mu">
-            {t("tagline")}
+            {tagline || t("tagline")}
           </p>
         </div>
         {columns.map((col) => (

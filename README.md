@@ -5,8 +5,7 @@ an admin CMS and built-in Google AdSense readiness tools. Built with Next.js
 (App Router, Cache Components), Tailwind CSS v4, next-intl and next-themes, and
 deployed on Vercel.
 
-> Status: **Phase 3 — public site.** Later phases add the admin CMS, AdSense tooling, dashboard
-> and tests. A full setup and deploy guide arrives in Phase 8.
+> Status: **Phase 4 — admin CMS.** Later phases add AdSense tooling, the dashboard and tests. A full setup and deploy guide arrives in Phase 8.
 
 ## Local development
 
@@ -51,6 +50,29 @@ authentication for the account you sign in with.
 | `pnpm format` / `pnpm format:check`      | Prettier with the Tailwind class sorter           |
 | `pnpm check:contrast`                    | Checks every design-token colour pair for WCAG AA |
 
+## Admin CMS
+
+Sign in at `/admin`. The sidebar has:
+
+- **Articles:** bilingual Tiptap editor. Drafts need only the Indonesian
+  title. Publishing needs a body, and alt text on every image and on the
+  cover. A future publish date schedules the article. English is optional.
+- **Products:** table with type filter and search (both in the URL), plus a
+  New/Edit drawer. Publishing needs the Indonesian name, a numeric price and
+  an `https://` checkout URL.
+- **Pages:** About, Contact and the legal pages, in both languages.
+- **Brand and settings:** logo, name, taglines, brand colour (white text on it
+  must reach 4.5:1), heading font, default language and theme, socials,
+  GA4 ID and the Search Console tag.
+
+Saving expires the matching cache tags, so the public pages show the change
+on their next request without a deploy.
+
+Images are converted to WebP (max 2000px wide) and stored in **Vercel Blob**
+(`BLOB_READ_WRITE_TOKEN`, set when you add a Blob store to the project).
+Without a token, local development writes to `.uploads/` instead; on Vercel
+uploads fail with a clear message until Blob is connected.
+
 ## Ad placeholders
 
 Ad slots render nothing until AdSense is approved and a slot has an ad unit ID.
@@ -75,6 +97,11 @@ captures the public templates in both languages, themes and devices
 - `scripts/seed.ts` — example content
 - `src/components/ui/` — design-system primitives
 - `src/components/site/` — PillNav, Footer and other public components
+- `src/app/admin/(cms)/` — admin pages behind the sidebar layout
+- `src/components/admin/` — editor, drawer, form fields and uploads
+- `src/lib/actions/admin.ts` — admin server actions (session re-check, Zod, cache tags)
+- `src/lib/validation/admin.ts` — form rules shared by the browser and the server
+- `src/lib/brand/color.ts` — contrast maths and brand-colour tokens
 - `src/components/{home,article,product}/` — page-specific components
 - `src/lib/adsense/` — ad placement rules (article layout planner, slot gating)
 - `src/lib/analytics/`, `src/app/api/track`, `src/app/api/go` — first-party page views and buy-click redirects

@@ -204,7 +204,8 @@ export const products = pgTable(
       .array()
       .notNull()
       .default(sql`'{id}'::site_locale[]`),
-    checkoutUrl: text("checkout_url").notNull(),
+    // Null only while a draft; publishing requires an https:// URL.
+    checkoutUrl: text("checkout_url"),
     platform: checkoutPlatform("platform").notNull().default("lynk"),
     isAffiliate: boolean("is_affiliate").notNull().default(false),
     status: publishStatus("status").notNull().default("draft"),
@@ -214,7 +215,14 @@ export const products = pgTable(
   (t) => [
     index("products_status_published_idx").on(t.status, t.publishedAt),
     index("products_type_idx").on(t.type),
-    check("products_checkout_https", sql`${t.checkoutUrl} LIKE 'https://%'`),
+    check(
+      "products_checkout_https",
+      sql`${t.checkoutUrl} IS NULL OR ${t.checkoutUrl} LIKE 'https://%'`,
+    ),
+    check(
+      "products_live_has_checkout",
+      sql`${t.status} = 'draft' OR ${t.checkoutUrl} IS NOT NULL`,
+    ),
     check("products_price_nonneg", sql`${t.price} >= 0`),
   ],
 );

@@ -8,7 +8,13 @@ import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
-export async function PillNav({ siteName }: { siteName?: string }) {
+export async function PillNav({
+  siteName,
+  logoUrl,
+}: {
+  siteName?: string;
+  logoUrl?: string | null;
+}) {
   const t = await getTranslations("nav");
   const items = [
     { href: "/guides", label: t("guides") },
@@ -25,7 +31,7 @@ export async function PillNav({ siteName }: { siteName?: string }) {
         {t("skip")}
       </a>
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-bd bg-bg/80 py-1.5 pr-1.5 pl-4 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/70">
-        <Logo name={siteName} />
+        <Logo name={siteName} logoUrl={logoUrl} />
 
         <nav aria-label="Main" className="hidden md:block">
           <NavLinks items={items} className="flex items-center gap-1" />

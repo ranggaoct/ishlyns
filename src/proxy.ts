@@ -11,6 +11,27 @@ import { routing } from "./i18n/routing";
 
 const intl = createMiddleware(routing);
 
+// The owner can pin the default language for first-time visitors on "/".
+// Read from the database at most once a minute per instance; any failure
+// falls back to browser-language detection.
+let pinned: { value: "id" | "en" | null; at: number } | null = null;
+async function pinnedLocale(): Promise<"id" | "en" | null> {
+  if (pinned && Date.now() - pinned.at < 60_000) return pinned.value;
+  let value: "id" | "en" | null = null;
+  try {
+    const { db, schema } = await import("./lib/db/client");
+    const [row] = await db
+      .select({ l: schema.siteSettings.defaultLocale })
+      .from(schema.siteSettings)
+      .limit(1);
+    value = row?.l === "id" || row?.l === "en" ? row.l : null;
+  } catch {
+    value = null;
+  }
+  pinned = { value, at: Date.now() };
+  return value;
+}
+
 // First line of defence for /admin. Pages and server actions check the
 // session again (see lib/auth/guard.ts), so this is not the only gate.
 const requireSession = (req: NextAuthRequest, _event: NextFetchEvent) => {
@@ -24,8 +45,16 @@ const requireSession = (req: NextAuthRequest, _event: NextFetchEvent) => {
 };
 const adminGuard: NextMiddleware = auth(requireSession);
 
-export default function proxy(req: NextRequest, event: NextFetchEvent) {
+export default async function proxy(req: NextRequest, event: NextFetchEvent) {
   const { pathname } = req.nextUrl;
+  if (pathname === "/" && !req.cookies.has("NEXT_LOCALE")) {
+    const locale = await pinnedLocale();
+    if (locale) {
+      const url = req.nextUrl.clone();
+      url.pathname = `/${locale}`;
+      return NextResponse.redirect(url);
+    }
+  }
   if (pathname === "/admin/login") return NextResponse.next();
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     return adminGuard(req, event);
