@@ -12,7 +12,9 @@
     "menu": "Menu",
     "close": "Close menu",
     "language": "Language",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "search": "Search",
+    "searchLabel": "Search guides and products"
   },
   "theme": {
     "label": "Theme",
@@ -43,7 +45,124 @@
     "affiliateNotice": "Some links on this site are affiliate links. If you buy through them we may earn a commission at no extra cost to you.",
     "rights": "All rights reserved."
   },
+  "home": {
+    "preview": "Article page preview",
+    "bento": {
+      "label": "What you get",
+      "guidesTitle": "Practical guides",
+      "guidesBody": "Step-by-step tutorials and honest reviews written for small businesses, free to read.",
+      "langTitle": "Your language, your theme",
+      "langBody": "Read in Bahasa Indonesia or English, in light or dark mode.",
+      "toolsTitle": "Ready-made tools",
+      "toolsBody": "Templates, ebooks and apps that turn a guide into a working system in minutes.",
+      "adsTitle": "Ads that respect the reader",
+      "adsBody": "Few ads, clearly labelled, never between you and the content."
+    },
+    "latest": "Latest guides",
+    "latestSub": "New tutorials every week.",
+    "viewAll": "All guides",
+    "products": "Tools to move faster",
+    "productsSub": "Built from the same playbooks as our guides.",
+    "allProducts": "All products",
+    "featured": "Featured"
+  },
+  "newsletter": {
+    "title": "Get new guides in your inbox",
+    "body": "One email when a new guide or tool is published. No spam; unsubscribe anytime.",
+    "label": "Email address",
+    "placeholder": "you@business.com",
+    "consent": "I agree to receive emails from Rangkai.",
+    "submit": "Subscribe",
+    "success": "You're subscribed. Thank you!",
+    "already": "You're already on the list.",
+    "invalid": "Enter a valid email address.",
+    "consentRequired": "Please tick the box to agree.",
+    "rateLimited": "Too many attempts. Try again in a few minutes.",
+    "error": "Something went wrong. Try again."
+  },
+  "article": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "guides": "Guides",
+    "by": "By {author}",
+    "minRead": "{minutes} min read",
+    "alsoIn": "Also in Bahasa Indonesia",
+    "toc": "On this page",
+    "related": "Related guides",
+    "relatedProducts": "Tools for this guide",
+    "resource": "Resource",
+    "published": "Published"
+  },
+  "guides": {
+    "title": "Guides",
+    "sub": "Tutorials, playbooks and reviews for running a small business.",
+    "all": "All",
+    "categories": "Categories",
+    "pageOf": "Page {page} of {total}",
+    "prev": "Previous",
+    "next": "Next",
+    "pagination": "Pagination",
+    "empty": "No guides here yet.",
+    "count": "{count, plural, one {# guide} other {# guides}}"
+  },
+  "products": {
+    "title": "Products",
+    "sub": "Templates, ebooks and apps. Checkout happens on Lynk.id, Gumroad or Whop.",
+    "filters": "Filters",
+    "type": "Type",
+    "price": "Price",
+    "language": "Language",
+    "any": "All",
+    "free": "Free",
+    "paid": "Paid",
+    "langId": "Indonesian",
+    "langEn": "English",
+    "empty": "No products match these filters.",
+    "clear": "Clear filters",
+    "types": {
+      "template": "Template",
+      "app": "App",
+      "ebook": "Ebook",
+      "saas": "SaaS"
+    },
+    "count": "{count, plural, one {# product} other {# products}}",
+    "view": "View {name}"
+  },
+  "product": {
+    "gallery": "Product images",
+    "included": "What's included",
+    "buyOn": "Buy on {platform}",
+    "checkoutNote": "Checkout opens on {platform} in a new tab. Payment and delivery are handled there.",
+    "whoFor": "Who it's for",
+    "testimonials": "What customers say",
+    "faq": "Questions",
+    "demo": "Watch the demo",
+    "recommended": "Recommended",
+    "choose": "Choose {tier}",
+    "affiliate": "This is an affiliate link: we may earn a commission if you buy, at no extra cost to you.",
+    "affiliateLink": "Read our affiliate disclosure",
+    "languages": "Available in"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search",
+    "placeholder": "Search guides and products",
+    "submit": "Search",
+    "results": "Results for “{query}”",
+    "articles": "Guides",
+    "products": "Products",
+    "empty": "Nothing found for “{query}”. Try another word.",
+    "prompt": "Type a word to search guides and products."
+  },
+  "pages": {
+    "contactEmail": "Email us at",
+    "updated": "Last updated"
+  },
+  "ad": {
+    "label": "Iklan · Advertisement"
+  },
   "common": {
-    "comingNext": "Section built in Phase 3"
+    "readMore": "Read",
+    "loading": "Loading…"
   }
 }

@@ -1,5 +1,5 @@
 import "server-only";
-import { and, arrayContains, desc, eq, gt, inArray } from "drizzle-orm";
+import { and, arrayContains, desc, eq, gt, inArray, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import type { AppLocale } from "@/i18n/routing";
 import { db, schema } from "../client";
@@ -72,6 +72,7 @@ export async function getCheckoutTarget(id: string) {
     .select({
       id: p.id,
       checkoutUrl: p.checkoutUrl,
+      tiers: p.tiers,
       status: p.status,
       publishedAt: p.publishedAt,
     })
@@ -86,4 +87,39 @@ export function productName(
   locale: AppLocale,
 ) {
   return (locale === "en" ? product.nameEn : null) ?? product.nameId;
+}
+
+export async function listProductSlugs(): Promise<string[]> {
+  const rows = await listProducts();
+  return rows.map((r) => r.slug);
+}
+
+export async function searchProducts(
+  locale: AppLocale,
+  query: string,
+  limit = 12,
+): Promise<Product[]> {
+  "use cache";
+  cacheTag(tags.products);
+  cacheLife("minutes");
+  const like = `%${query.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
+  const name =
+    locale === "en"
+      ? sql`coalesce(${p.nameEn}, ${p.nameId})`
+      : sql`${p.nameId}`;
+  const desc_ =
+    locale === "en"
+      ? sql`coalesce(${p.descEn}, ${p.descId})`
+      : sql`${p.descId}`;
+  return db
+    .select()
+    .from(p)
+    .where(
+      and(
+        isLive(p.status, p.publishedAt, new Date()),
+        sql`(${name} ILIKE ${like} OR ${desc_} ILIKE ${like})`,
+      ),
+    )
+    .orderBy(desc(sql`(${name} ILIKE ${like})`), desc(p.publishedAt))
+    .limit(limit);
 }

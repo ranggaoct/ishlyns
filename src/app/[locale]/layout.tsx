@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/site/footer";
+import { PageViewTracker } from "@/components/site/page-view-tracker";
 import { PillNav } from "@/components/site/pill-nav";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { routing } from "@/i18n/routing";
+import { getSettings } from "@/lib/db/queries/settings";
 import { fontVariables } from "@/lib/fonts";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -47,17 +49,19 @@ export default async function LocaleLayout({
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+  const settings = await getSettings();
 
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col antialiased">
-        <ThemeProvider>
+        <ThemeProvider defaultTheme={settings.defaultTheme}>
           <NextIntlClientProvider>
-            <PillNav />
+            <PillNav siteName={settings.siteName} />
             <main id="main" className="flex-1">
               {children}
             </main>
-            <Footer />
+            <Footer siteName={settings.siteName} />
+            <PageViewTracker />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

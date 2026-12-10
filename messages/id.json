@@ -12,7 +12,9 @@
     "menu": "Menu",
     "close": "Tutup menu",
     "language": "Bahasa",
-    "skip": "Langsung ke konten"
+    "skip": "Langsung ke konten",
+    "search": "Cari",
+    "searchLabel": "Cari panduan dan produk"
   },
   "theme": {
     "label": "Tema",
@@ -43,7 +45,124 @@
     "affiliateNotice": "Beberapa tautan di situs ini adalah tautan afiliasi. Jika kamu membeli lewat tautan tersebut, kami mungkin mendapat komisi tanpa biaya tambahan untukmu.",
     "rights": "Hak cipta dilindungi."
   },
+  "home": {
+    "preview": "Pratinjau halaman artikel",
+    "bento": {
+      "label": "Yang kamu dapatkan",
+      "guidesTitle": "Panduan praktis",
+      "guidesBody": "Tutorial langkah demi langkah dan ulasan jujur untuk usaha kecil, gratis dibaca.",
+      "langTitle": "Bahasamu, temamu",
+      "langBody": "Baca dalam Bahasa Indonesia atau Inggris, mode terang atau gelap.",
+      "toolsTitle": "Alat siap pakai",
+      "toolsBody": "Template, ebook dan aplikasi yang mengubah panduan jadi sistem kerja dalam hitungan menit.",
+      "adsTitle": "Iklan yang menghormati pembaca",
+      "adsBody": "Sedikit iklan, berlabel jelas, tidak pernah menghalangi isi."
+    },
+    "latest": "Panduan terbaru",
+    "latestSub": "Tutorial baru setiap minggu.",
+    "viewAll": "Semua panduan",
+    "products": "Alat untuk bergerak lebih cepat",
+    "productsSub": "Dibuat dari panduan yang sama dengan artikel kami.",
+    "allProducts": "Semua produk",
+    "featured": "Pilihan"
+  },
+  "newsletter": {
+    "title": "Dapatkan panduan baru di emailmu",
+    "body": "Satu email setiap ada panduan atau alat baru. Tanpa spam; berhenti kapan saja.",
+    "label": "Alamat email",
+    "placeholder": "kamu@usaha.com",
+    "consent": "Saya setuju menerima email dari Rangkai.",
+    "submit": "Langganan",
+    "success": "Kamu sudah berlangganan. Terima kasih!",
+    "already": "Kamu sudah terdaftar.",
+    "invalid": "Masukkan alamat email yang valid.",
+    "consentRequired": "Centang kotak persetujuan.",
+    "rateLimited": "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.",
+    "error": "Terjadi kesalahan. Coba lagi."
+  },
+  "article": {
+    "breadcrumb": "Navigasi",
+    "home": "Beranda",
+    "guides": "Panduan",
+    "by": "Oleh {author}",
+    "minRead": "{minutes} menit baca",
+    "alsoIn": "Also in English",
+    "toc": "Di halaman ini",
+    "related": "Panduan terkait",
+    "relatedProducts": "Alat untuk panduan ini",
+    "resource": "Sumber daya",
+    "published": "Terbit"
+  },
+  "guides": {
+    "title": "Panduan",
+    "sub": "Tutorial, panduan kerja dan ulasan untuk menjalankan usaha kecil.",
+    "all": "Semua",
+    "categories": "Kategori",
+    "pageOf": "Halaman {page} dari {total}",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "pagination": "Halaman",
+    "empty": "Belum ada panduan di sini.",
+    "count": "{count} panduan"
+  },
+  "products": {
+    "title": "Produk",
+    "sub": "Template, ebook dan aplikasi. Pembayaran lewat Lynk.id, Gumroad atau Whop.",
+    "filters": "Filter",
+    "type": "Jenis",
+    "price": "Harga",
+    "language": "Bahasa",
+    "any": "Semua",
+    "free": "Gratis",
+    "paid": "Berbayar",
+    "langId": "Indonesia",
+    "langEn": "Inggris",
+    "empty": "Tidak ada produk yang cocok dengan filter ini.",
+    "clear": "Hapus filter",
+    "types": {
+      "template": "Template",
+      "app": "Aplikasi",
+      "ebook": "Ebook",
+      "saas": "SaaS"
+    },
+    "count": "{count} produk",
+    "view": "Lihat {name}"
+  },
+  "product": {
+    "gallery": "Gambar produk",
+    "included": "Yang kamu dapatkan",
+    "buyOn": "Beli di {platform}",
+    "checkoutNote": "Halaman pembayaran {platform} terbuka di tab baru. Pembayaran dan pengiriman diurus di sana.",
+    "whoFor": "Untuk siapa",
+    "testimonials": "Kata pelanggan",
+    "faq": "Pertanyaan",
+    "demo": "Tonton demo",
+    "recommended": "Rekomendasi",
+    "choose": "Pilih {tier}",
+    "affiliate": "Ini tautan afiliasi: kami mungkin mendapat komisi jika kamu membeli, tanpa biaya tambahan.",
+    "affiliateLink": "Baca pengungkapan afiliasi",
+    "languages": "Tersedia dalam"
+  },
+  "search": {
+    "title": "Cari",
+    "label": "Cari",
+    "placeholder": "Cari panduan dan produk",
+    "submit": "Cari",
+    "results": "Hasil untuk “{query}”",
+    "articles": "Panduan",
+    "products": "Produk",
+    "empty": "Tidak ditemukan untuk “{query}”. Coba kata lain.",
+    "prompt": "Ketik kata untuk mencari panduan dan produk."
+  },
+  "pages": {
+    "contactEmail": "Kirim email ke",
+    "updated": "Terakhir diperbarui"
+  },
+  "ad": {
+    "label": "Iklan · Advertisement"
+  },
   "common": {
-    "comingNext": "Bagian ini dibangun di Fase 3"
+    "readMore": "Baca",
+    "loading": "Memuat…"
   }
 }

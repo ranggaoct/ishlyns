@@ -104,10 +104,14 @@ function renderMarks(t: string, marks: Mark[] = []): string {
 
 export type TocItem = { id: string; text: string; level: 2 | 3 };
 
+/** One top-level block of rendered HTML, used to place ads and cards. */
+export type RenderedBlock = { kind: string; html: string; words: number };
+
 /** Renders allowed nodes only; unknown nodes are dropped, never echoed. */
 export function renderDoc(doc: TiptapDoc | null | undefined): {
   html: string;
   toc: TocItem[];
+  blocks: RenderedBlock[];
 } {
   const toc: TocItem[] = [];
   const used = new Map<string, number>();
@@ -157,5 +161,13 @@ export function renderDoc(doc: TiptapDoc | null | undefined): {
     }
   };
 
-  return { html: render(doc as Node), toc };
+  const top = ((doc as Node | null | undefined)?.content ?? []) as Node[];
+  const blocks = top
+    .map((node) => ({
+      kind: node.type,
+      html: render(node),
+      words: plainText(node).trim().split(/\s+/).filter(Boolean).length,
+    }))
+    .filter((b) => b.html);
+  return { html: blocks.map((b) => b.html).join(""), toc, blocks };
 }

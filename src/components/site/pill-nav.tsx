@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/button";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, SearchIcon } from "@/components/ui/icons";
 import { LocaleSwitch } from "./locale-switch";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
@@ -32,6 +32,14 @@ export async function PillNav({ siteName }: { siteName?: string }) {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <Link
+            href="/search"
+            aria-label={t("searchLabel")}
+            title={t("search")}
+            className="inline-flex size-11 items-center justify-center rounded-full border border-bd bg-sf text-tx transition-colors hover:bg-bg"
+          >
+            <SearchIcon />
+          </Link>
           <LocaleSwitch />
           <ThemeToggle />
           <Link
@@ -47,6 +55,14 @@ export async function PillNav({ siteName }: { siteName?: string }) {
           items={items}
           labels={{ open: t("menu"), close: t("close") }}
         >
+          <Link
+            href="/search"
+            aria-label={t("searchLabel")}
+            title={t("search")}
+            className="inline-flex size-11 items-center justify-center rounded-full border border-bd bg-sf text-tx transition-colors hover:bg-bg"
+          >
+            <SearchIcon />
+          </Link>
           <LocaleSwitch />
           <ThemeToggle />
           <Link

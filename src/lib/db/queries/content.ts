@@ -42,10 +42,10 @@ export async function getPage(key: string, locale: AppLocale) {
     .limit(1);
   if (!row) return null;
   const en = locale === "en";
-  const html = en ? row.bodyHtmlEn : row.bodyHtmlId;
+  const body = en ? row.bodyJsonEn : row.bodyJsonId;
   const title = en ? row.titleEn : row.titleId;
-  if (!html || !title) return null;
-  return { key: row.key, title, html, updatedAt: row.updatedAt };
+  if (!body || !title) return null;
+  return { key: row.key, title, body, updatedAt: row.updatedAt };
 }
 
 export async function getAdSlots(

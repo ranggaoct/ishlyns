@@ -5,8 +5,8 @@ an admin CMS and built-in Google AdSense readiness tools. Built with Next.js
 (App Router, Cache Components), Tailwind CSS v4, next-intl and next-themes, and
 deployed on Vercel.
 
-> Status: **Phase 2 — data layer and admin login.** Later phases add the database, admin, AdSense
-> tooling, dashboard and tests. A full setup and deploy guide arrives in Phase 8.
+> Status: **Phase 3 — public site.** Later phases add the admin CMS, AdSense tooling, dashboard
+> and tests. A full setup and deploy guide arrives in Phase 8.
 
 ## Local development
 
@@ -51,6 +51,19 @@ authentication for the account you sign in with.
 | `pnpm format` / `pnpm format:check`      | Prettier with the Tailwind class sorter           |
 | `pnpm check:contrast`                    | Checks every design-token colour pair for WCAG AA |
 
+## Ad placeholders
+
+Ad slots render nothing until AdSense is approved and a slot has an ad unit ID.
+To see the reserved slots while developing, they show automatically under
+`pnpm dev`; for a production build run both `build` and `start` with
+`AD_PLACEHOLDERS=1`. Never set it on Vercel Production.
+
+## Screenshots
+
+`node scripts/screenshot.mjs http://localhost:3000 docs/screenshots/<folder>`
+captures the public templates in both languages, themes and devices
+(needs Playwright).
+
 ## Layout
 
 - `src/app/[locale]/` — public site (root layout per locale)
@@ -62,4 +75,7 @@ authentication for the account you sign in with.
 - `scripts/seed.ts` — example content
 - `src/components/ui/` — design-system primitives
 - `src/components/site/` — PillNav, Footer and other public components
+- `src/components/{home,article,product}/` — page-specific components
+- `src/lib/adsense/` — ad placement rules (article layout planner, slot gating)
+- `src/lib/analytics/`, `src/app/api/track`, `src/app/api/go` — first-party page views and buy-click redirects
 - `messages/` — UI strings for `id` and `en`
