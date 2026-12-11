@@ -80,9 +80,10 @@ async function Catalog({
   return (
     <>
       <CatalogFilters query={query} />
-      <p className="mt-8 mono-label text-mu" role="status">
-        {t("count", { count: products.length })}
-      </p>
+      {/* h2 keeps the outline H1 → H2 → card H3. */}
+      <h2 className="mt-8 mono-label text-mu">
+        <span role="status">{t("count", { count: products.length })}</span>
+      </h2>
       <div className="mt-4">
         {products.length ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

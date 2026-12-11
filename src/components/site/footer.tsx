@@ -86,12 +86,13 @@ export async function Footer({
         </p>
       </div>
 
-      <p
+      {/* Decorative wordmark, drawn from a data attribute so it isn't read
+          out or treated as low-contrast text. */}
+      <div
         aria-hidden="true"
-        className="pointer-events-none mt-6 -mb-[0.22em] text-center text-[clamp(5rem,22vw,17rem)] leading-none font-semibold tracking-[-0.06em] text-tx/[0.06] select-none"
-      >
-        {siteName}
-      </p>
+        data-wordmark={siteName}
+        className="pointer-events-none mt-6 -mb-[0.22em] text-center text-[clamp(5rem,22vw,17rem)] leading-none font-semibold tracking-[-0.06em] text-tx/[0.06] select-none after:content-[attr(data-wordmark)]"
+      />
     </footer>
   );
 }

@@ -382,17 +382,18 @@ function ContrastCheck({ ratio }: { ratio: number }) {
 
 function Pair({ label, fg, bg }: { label: string; fg: string; bg: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-bd p-2.5">
-      <span
-        className="grid size-9 place-items-center rounded-lg text-sm font-semibold"
-        style={{ background: bg, color: fg }}
-      >
-        Aa
-      </span>
-      <div>
-        <dt className="text-mu">{label}</dt>
-        <dd className="font-mono">{fg}</dd>
-      </div>
+    <div className="grid grid-cols-[36px_1fr] items-center gap-x-3 rounded-xl border border-bd p-2.5">
+      <dt className="col-start-2 text-mu">{label}</dt>
+      <dd className="col-start-1 row-span-2 row-start-1">
+        <span
+          aria-hidden="true"
+          className="grid size-9 place-items-center rounded-lg text-sm font-semibold"
+          style={{ background: bg, color: fg }}
+        >
+          Aa
+        </span>
+      </dd>
+      <dd className="col-start-2 font-mono">{fg}</dd>
     </div>
   );
 }

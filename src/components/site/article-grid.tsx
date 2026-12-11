@@ -10,10 +10,13 @@ export async function ArticleGrid({
   articles,
   locale,
   adPageType,
+  heading,
 }: {
   articles: ArticleSummary[];
   locale: AppLocale;
   adPageType?: "category";
+  /** Hidden h2 so card titles (h3) follow a proper outline. */
+  heading?: string;
 }) {
   const categories = await listCategories();
   const name = (id: string | null) => {
@@ -21,23 +24,26 @@ export async function ArticleGrid({
     return c ? categoryName(c, locale) : null;
   };
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {articles.map((a, i) => (
-        <Fragment key={a.id}>
-          <ArticleCard
-            article={a}
-            locale={locale}
-            category={name(a.categoryId)}
-          />
-          {adPageType && i === 5 && articles.length > 6 && (
-            <AdSlot
-              pageType={adPageType}
-              position="in_feed_after_6"
-              className="col-span-full max-w-none"
+    <>
+      {heading && <h2 className="sr-only">{heading}</h2>}
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {articles.map((a, i) => (
+          <Fragment key={a.id}>
+            <ArticleCard
+              article={a}
+              locale={locale}
+              category={name(a.categoryId)}
             />
-          )}
-        </Fragment>
-      ))}
-    </div>
+            {adPageType && i === 5 && articles.length > 6 && (
+              <AdSlot
+                pageType={adPageType}
+                position="in_feed_after_6"
+                className="col-span-full max-w-none"
+              />
+            )}
+          </Fragment>
+        ))}
+      </div>
+    </>
   );
 }

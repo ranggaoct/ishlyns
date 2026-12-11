@@ -94,7 +94,8 @@ gtag('js',new Date());gtag('config',${JSON.stringify(ga4)});`}
           </Script>
         </>
       )}
-      <Analytics />
+      {/* Its script is served by Vercel; elsewhere it would 404. */}
+      {process.env.VERCEL === "1" && <Analytics />}
     </>
   );
 }

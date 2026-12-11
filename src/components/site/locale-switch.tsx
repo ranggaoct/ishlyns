@@ -37,13 +37,14 @@ export function LocaleSwitch({ className }: { className?: string }) {
             hrefLang={loc}
             lang={loc}
             aria-current={active ? "true" : undefined}
-            aria-label={labels[loc].long}
             className={cn(
               "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 mono-label transition-colors",
               active ? "bg-bg text-tx shadow-sm" : "text-mu hover:text-tx",
             )}
           >
+            {/* The accessible name keeps the visible "EN" (WCAG 2.5.3). */}
             {labels[loc].short}
+            <span className="sr-only"> · {labels[loc].long}</span>
           </Link>
         );
       })}

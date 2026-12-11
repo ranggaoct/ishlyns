@@ -71,7 +71,12 @@ export default async function CategoryContent({
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         {items.length ? (
           // In-feed ad after item 6; never on an empty listing.
-          <ArticleGrid articles={items} locale={locale} adPageType="category" />
+          <ArticleGrid
+            articles={items}
+            locale={locale}
+            adPageType="category"
+            heading={t("count", { count: items.length })}
+          />
         ) : (
           <EmptyState title={t("empty")} />
         )}

@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, types, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm format:check
+      - run: pnpm check:contrast
+      - run: pnpm test
+
+  e2e:
+    name: E2E, accessibility, Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: rangkai
+          POSTGRES_PASSWORD: rangkai
+          POSTGRES_DB: rangkai
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rangkai"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # A throwaway local database and test-only values; no real secrets.
+      DATABASE_URL: postgresql://rangkai:rangkai@localhost:5432/rangkai
+      NEXT_PUBLIC_SITE_URL: http://localhost:3200
+      ADMIN_EMAILS: e2e-admin@example.com
+      AUTH_TRUST_HOST: "true"
+      CRON_SECRET: ci-only-cron-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Generate a session secret for this run
+        run: echo "AUTH_SECRET=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm db:migrate
+      - run: pnpm db:seed
+      - run: pnpm build
+      - name: Playwright (flows + axe)
+        run: pnpm test:e2e
+      - name: Lighthouse CI (mobile, 4 public templates)
+        run: |
+          pnpm exec next start -p 3200 &
+          npx --yes wait-on@8 http://localhost:3200/en
+          pnpm lhci
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            playwright-report/
+            test-results/
+            .lighthouseci/reports/
+          retention-days: 14
+          if-no-files-found: ignore

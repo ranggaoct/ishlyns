@@ -1,0 +1,36 @@
+name: Lighthouse on production
+
+# Measures the live site on mobile and stores LCP/CLS for the AdSense
+# readiness check ("speed_layout"). Runs only when the repository
+# variable PRODUCTION_URL and the secret CRON_SECRET are set.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    if: ${{ vars.PRODUCTION_URL != '' }}
+    runs-on: ubuntu-latest
+    env:
+      LHCI_BASE_URL: ${{ vars.PRODUCTION_URL }}
+      # Optional comma-separated paths, e.g. "/id,/id/guides/my-post".
+      LHCI_PATHS: ${{ vars.LHCI_PATHS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Collect (no assertions; production content varies)
+        run: pnpm exec lhci collect --config=lighthouserc.cjs && pnpm exec lhci upload --config=lighthouserc.cjs
+      - name: Store the result in the readiness checker
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: node scripts/report-speed.mjs "$LHCI_BASE_URL"

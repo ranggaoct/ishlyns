@@ -5,7 +5,7 @@ an admin CMS and built-in Google AdSense readiness tools. Built with Next.js
 (App Router, Cache Components), Tailwind CSS v4, next-intl and next-themes, and
 deployed on Vercel.
 
-> Status: **Phase 6 — Dashboard.** Phase 7 adds tests. A full setup and deploy guide arrives in Phase 8.
+> Status: **Phase 7 — Tests and quality.** Phase 8 is launch prep. A full setup and deploy guide arrives in Phase 8.
 
 ## Local development
 
@@ -122,6 +122,30 @@ Set these in Vercel to fill the Search Console and GA4 panels (otherwise they sh
 - `GOOGLE_SERVICE_ACCOUNT_JSON`: the full JSON key of a Google Cloud service account with the Analytics Data API and Search Console API enabled.
 - `GA4_PROPERTY_ID`: the numeric property ID; add the service account's email as a Viewer on the GA4 property.
 - `SEARCH_CONSOLE_SITE`: e.g. `sc-domain:example.com` or `https://example.com/`; add the service account's email as a user on the property.
+
+## Tests
+
+| Command         | What it runs                                                                                                                                                                                                                                       |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm test`     | Vitest unit tests: validation, readiness rules, ads.txt, ad placement, HTML sanitising, brand contrast, analytics helpers                                                                                                                          |
+| `pnpm test:e2e` | Playwright against a production build: language and theme switching, article → product → checkout redirect, admin product create/publish with validation errors, ad slot toggle, and axe (WCAG 2.1 AA) on public and admin pages in light and dark |
+| `pnpm lhci`     | Lighthouse CI, mobile, on the homepage, an article, a product and the catalog. Fails below 90 performance or 95 accessibility, or LCP ≥ 2.5 s / CLS ≥ 0.1                                                                                          |
+
+E2E and Lighthouse need a seeded database and a build made against it. Use a separate database, because the admin specs create products and toggle ad slots:
+
+```bash
+createdb rangkai_e2e
+DATABASE_URL=postgresql://…/rangkai_e2e pnpm db:migrate
+DATABASE_URL=postgresql://…/rangkai_e2e pnpm db:seed
+DATABASE_URL=postgresql://…/rangkai_e2e NEXT_PUBLIC_SITE_URL=http://localhost:3200 pnpm build
+E2E_DATABASE_URL=postgresql://…/rangkai_e2e pnpm test:e2e
+```
+
+Playwright starts `next start` on port 3200 with `AD_PLACEHOLDERS=1` and signs an admin session cookie with `AUTH_SECRET` for the first `ADMIN_EMAILS` address (no OAuth needed).
+
+**CI** (`.github/workflows/ci.yml`) runs on every push and pull request: lint, types, formatting, the contrast check and unit tests; then a job with a throwaway Postgres that migrates, seeds, builds, runs Playwright and Lighthouse CI, and uploads the reports as an artifact. Make the `CI` checks required on `main` in GitHub's branch protection so failing builds can't merge.
+
+**Speed for the readiness check:** `.github/workflows/lighthouse-production.yml` measures the live site weekly and posts LCP/CLS to `/api/readiness/speed`. It runs once you set the repository variable `PRODUCTION_URL` (and optionally `LHCI_PATHS`, e.g. `/id,/id/guides/my-post`) and the secret `CRON_SECRET` (the same value as in Vercel).
 
 ## Screenshots
 

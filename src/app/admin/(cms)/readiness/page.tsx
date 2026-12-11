@@ -185,7 +185,13 @@ export default async function ReadinessPage({
               { value: "pass", label: `Pass ${count("pass")}` },
             ]}
           />
-          <div className="relative mt-4 overflow-x-auto rounded-card border border-bd">
+          {/* Focusable so keyboard users can scroll it on narrow screens. */}
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Readiness checks"
+            className="relative mt-4 overflow-x-auto rounded-card border border-bd focus-visible:outline-2 focus-visible:outline-prt"
+          >
             <table className="w-full min-w-[620px] text-left text-sm">
               <caption className="sr-only">Readiness checks</caption>
               <thead className="bg-sf text-mu">

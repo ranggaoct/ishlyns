@@ -44,3 +44,9 @@ next-env.d.ts
 
 # local image uploads (no Blob token)
 .uploads/
+
+# tests
+/tests/e2e/.auth/
+/test-results/
+/playwright-report/
+/.lighthouseci/
