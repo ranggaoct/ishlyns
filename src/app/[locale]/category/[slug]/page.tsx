@@ -14,11 +14,14 @@ import {
   listCategories,
 } from "@/lib/db/queries/content";
 import { alternates } from "@/lib/seo";
+import { withPlaceholder } from "@/lib/static-params";
 
 export async function generateStaticParams() {
   const categories = await listCategories();
-  return routing.locales.flatMap((locale) =>
-    categories.map((c) => ({ locale, slug: c.slug })),
+  return withPlaceholder(
+    routing.locales.flatMap((locale) =>
+      categories.map((c) => ({ locale, slug: c.slug })),
+    ),
   );
 }
 

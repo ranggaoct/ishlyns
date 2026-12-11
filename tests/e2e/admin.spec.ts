@@ -151,3 +151,34 @@ test("turning an ad slot off removes it from the homepage", async ({
     .toBe(1);
   await visitor.context().close();
 });
+
+test("subscriber and dashboard exports are admin-only CSV", async ({
+  page,
+  playwright,
+  baseURL,
+}) => {
+  const anon = await playwright.request.newContext({
+    baseURL,
+    storageState: { cookies: [], origins: [] },
+  });
+  expect((await anon.get("/api/admin/subscribers")).status()).toBe(401);
+  expect((await anon.get("/api/admin/export?range=7")).status()).toBe(401);
+  await anon.dispose();
+
+  // A sign-up from the public newsletter form shows up in the export.
+  const email = `e2e-${Date.now()}@example.com`;
+  await page.goto("/en");
+  await page.getByPlaceholder("you@business.com").fill(email);
+  await page.getByRole("checkbox", { name: /I agree/ }).check();
+  await page.getByRole("button", { name: "Subscribe" }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: /subscribed|Thanks/i }),
+  ).toBeVisible();
+
+  const res = await page.request.get("/api/admin/subscribers");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("text/csv");
+  const csv = await res.text();
+  expect(csv.split("\r\n")[0]).toBe("email,language,consent,subscribed_at");
+  expect(csv).toContain(`${email},en,yes,`);
+});

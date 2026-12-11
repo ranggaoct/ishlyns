@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [{ "path": "/api/cron/readiness", "schedule": "0 2 * * *" }]
+  "buildCommand": "node scripts/check-env.mjs && pnpm db:migrate && pnpm db:setup && pnpm build",
+  "crons": [
+    {
+      "path": "/api/cron/readiness",
+      "schedule": "0 2 * * *"
+    }
+  ]
 }

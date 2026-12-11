@@ -390,6 +390,13 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
             >
               Export CSV
             </a>
+            <a
+              href="/api/admin/subscribers"
+              className={buttonClasses({ variant: "outline" })}
+              download
+            >
+              Subscribers CSV
+            </a>
           </>
         }
       />

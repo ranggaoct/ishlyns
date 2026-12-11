@@ -29,6 +29,7 @@ import { getProductsByIds } from "@/lib/db/queries/products";
 import { getSettings } from "@/lib/db/queries/settings";
 import { formatDate } from "@/lib/format";
 import { alternates } from "@/lib/seo";
+import { withPlaceholder } from "@/lib/static-params";
 import { siteUrl } from "@/lib/site";
 
 type Props = PageProps<"/[locale]/guides/[slug]">;
@@ -39,7 +40,7 @@ export async function generateStaticParams() {
       (await listArticleSlugs(locale)).map((slug) => ({ locale, slug })),
     ),
   );
-  return all.flat();
+  return withPlaceholder(all.flat());
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

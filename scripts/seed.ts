@@ -1,7 +1,9 @@
 /**
- * Idempotent seed: inserts example content only where it is missing, so it is
- * safe to run more than once and never overwrites the owner's edits.
- *   pnpm db:seed
+ * Idempotent seed: inserts content only where it is missing, so it is safe
+ * to run more than once and never overwrites the owner's edits.
+ *   pnpm db:seed    everything, including example articles and products
+ *   pnpm db:setup   production essentials only: settings, categories,
+ *                   legal page drafts and the default ad slots
  */
 import { config } from "dotenv";
 import { eq, inArray } from "drizzle-orm";
@@ -18,6 +20,8 @@ import {
 } from "./seed-data";
 
 config({ path: [".env.local", ".env"], quiet: true });
+
+const essentialsOnly = process.argv.includes("--essentials");
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000);
 
@@ -37,58 +41,64 @@ async function main() {
   const cats = await db.select().from(s.categories);
   const catId = (slug: string) => cats.find((c) => c.slug === slug)?.id ?? null;
 
-  await db
-    .insert(s.products)
-    .values(
-      seedProducts.map(({ key: _key, daysAgo: d, ...p }) => ({
-        ...p,
-        languages: ["id", "en"] as ("id" | "en")[],
-        publishedAt: p.status === "published" ? daysAgo(d) : null,
-      })),
-    )
-    .onConflictDoNothing();
-  const prods = await db
-    .select({ id: s.products.id, slug: s.products.slug })
-    .from(s.products)
-    .where(
-      inArray(
-        s.products.slug,
-        seedProducts.map((p) => p.slug),
-      ),
+  // Example content: skipped by db:setup.
+  if (!essentialsOnly) {
+    await db
+      .insert(s.products)
+      .values(
+        seedProducts.map(({ key: _key, daysAgo: d, ...p }) => ({
+          ...p,
+          languages: ["id", "en"] as ("id" | "en")[],
+          publishedAt: p.status === "published" ? daysAgo(d) : null,
+        })),
+      )
+      .onConflictDoNothing();
+    const prods = await db
+      .select({ id: s.products.id, slug: s.products.slug })
+      .from(s.products)
+      .where(
+        inArray(
+          s.products.slug,
+          seedProducts.map((p) => p.slug),
+        ),
+      );
+    const productIdByKey = Object.fromEntries(
+      seedProducts.map((p) => [
+        p.key,
+        prods.find((r) => r.slug === p.slug)?.id,
+      ]),
     );
-  const productIdByKey = Object.fromEntries(
-    seedProducts.map((p) => [p.key, prods.find((r) => r.slug === p.slug)?.id]),
-  );
 
-  for (const a of seedArticles) {
-    const exists = await db
-      .select({ id: s.articles.id })
-      .from(s.articles)
-      .where(eq(s.articles.slugId, a.slugId));
-    if (exists.length) continue;
-    const docId = buildDoc(a.id);
-    const docEn = buildDoc(a.en);
-    await db.insert(s.articles).values({
-      slugId: a.slugId,
-      slugEn: a.slugEn,
-      titleId: a.titleId,
-      titleEn: a.titleEn,
-      dekId: a.dekId,
-      dekEn: a.dekEn,
-      bodyJsonId: docId,
-      bodyJsonEn: docEn,
-      bodyHtmlId: renderDoc(docId).html,
-      bodyHtmlEn: renderDoc(docEn).html,
-      wordCountId: countWords(docId),
-      wordCountEn: countWords(docEn),
-      categoryId: catId(a.category),
-      tags: a.tags,
-      status: "published",
-      publishedAt: daysAgo(a.daysAgo),
-      relatedProductIds: a.related
-        .map((k) => productIdByKey[k])
-        .filter((id): id is string => Boolean(id)),
-    });
+    for (const a of seedArticles) {
+      const exists = await db
+        .select({ id: s.articles.id })
+        .from(s.articles)
+        .where(eq(s.articles.slugId, a.slugId));
+      if (exists.length) continue;
+      const docId = buildDoc(a.id);
+      const docEn = buildDoc(a.en);
+      await db.insert(s.articles).values({
+        slugId: a.slugId,
+        slugEn: a.slugEn,
+        titleId: a.titleId,
+        titleEn: a.titleEn,
+        dekId: a.dekId,
+        dekEn: a.dekEn,
+        bodyJsonId: docId,
+        bodyJsonEn: docEn,
+        bodyHtmlId: renderDoc(docId).html,
+        bodyHtmlEn: renderDoc(docEn).html,
+        wordCountId: countWords(docId),
+        wordCountEn: countWords(docEn),
+        categoryId: catId(a.category),
+        tags: a.tags,
+        status: "published",
+        publishedAt: daysAgo(a.daysAgo),
+        relatedProductIds: a.related
+          .map((k) => productIdByKey[k])
+          .filter((id): id is string => Boolean(id)),
+      });
+    }
   }
 
   for (const p of seedPages) {

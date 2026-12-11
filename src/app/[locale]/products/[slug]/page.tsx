@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import type { AppLocale } from "@/i18n/routing";
+import { routing, type AppLocale } from "@/i18n/routing";
 import { BuyButton } from "@/components/product/buy-button";
 import { AdSlot } from "@/components/site/ad-slot";
 import { Breadcrumb } from "@/components/site/breadcrumb";
@@ -14,6 +14,7 @@ import { getProductBySlug, listProductSlugs } from "@/lib/db/queries/products";
 import type { Product } from "@/lib/db/schema";
 import { formatPrice, pick, platformName } from "@/lib/format";
 import { alternates } from "@/lib/seo";
+import { withPlaceholder } from "@/lib/static-params";
 import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
@@ -21,8 +22,10 @@ type Props = PageProps<"/[locale]/products/[slug]">;
 
 export async function generateStaticParams() {
   const slugs = await listProductSlugs();
-  return ["id", "en"].flatMap((locale) =>
-    slugs.map((slug) => ({ locale, slug })),
+  return withPlaceholder(
+    routing.locales.flatMap((locale) =>
+      slugs.map((slug) => ({ locale, slug })),
+    ),
   );
 }
 
