@@ -47,6 +47,23 @@
   --prt: var(--prt-dark, #a5a0ff);
 }
 
+/* Chart categories (validated for colour-vision deficiency in both
+   themes; light mode relies on the visible legend values for contrast). */
+:root {
+  --viz-1: #257de0;
+  --viz-2: #f47230;
+  --viz-3: #00b894;
+  --viz-4: #f2a600;
+  --viz-5: #ee7fac;
+}
+.dark {
+  --viz-1: #338ced;
+  --viz-2: #e76624;
+  --viz-3: #00a888;
+  --viz-4: #d28e05;
+  --viz-5: #e24d8b;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-sf: var(--sf);

@@ -5,7 +5,7 @@ an admin CMS and built-in Google AdSense readiness tools. Built with Next.js
 (App Router, Cache Components), Tailwind CSS v4, next-intl and next-themes, and
 deployed on Vercel.
 
-> Status: **Phase 5 — AdSense tooling.** Later phases add the dashboard and tests. A full setup and deploy guide arrives in Phase 8.
+> Status: **Phase 6 — Dashboard.** Phase 7 adds tests. A full setup and deploy guide arrives in Phase 8.
 
 ## Local development
 
@@ -103,6 +103,25 @@ To see the reserved slots while developing, they show automatically under
   says so in the result and falls back to what the code guarantees.
 - Also generated: `/sitemap.xml` (both languages, hreflang alternates),
   `/robots.txt` and brand-colour Open Graph images.
+
+## Dashboard
+
+`/admin` reads our own `events` table (no invented numbers; it shows a notice until events exist).
+
+- **Range:** 7D / 30D / 90D, with an optional comparison to the previous period of the same length. Days are counted in Asia/Jakarta time.
+- **Visitors** are unique per day: the tracker sends a hash with a salt that rotates daily, so a person can't be linked across days. No IP addresses are stored.
+- **Avg. engaged time** comes from `engagement` events: the tracker counts time the tab is visible and sends it when the page is hidden or left (1 s minimum, capped at 30 min).
+- **Article → product CTR:** visitors who read an article and then viewed a product or clicked buy the same day.
+- **Export CSV:** `/api/admin/export?range=30` (admin only), one row per day.
+- **Ad revenue** isn't pulled from AdSense; the card says "Not live" before approval and points to AdSense after.
+
+### Optional Google connectors
+
+Set these in Vercel to fill the Search Console and GA4 panels (otherwise they show a "Connect" empty state). Settings → Integrations shows which are connected.
+
+- `GOOGLE_SERVICE_ACCOUNT_JSON`: the full JSON key of a Google Cloud service account with the Analytics Data API and Search Console API enabled.
+- `GA4_PROPERTY_ID`: the numeric property ID; add the service account's email as a Viewer on the GA4 property.
+- `SEARCH_CONSOLE_SITE`: e.g. `sc-domain:example.com` or `https://example.com/`; add the service account's email as a user on the property.
 
 ## Screenshots
 

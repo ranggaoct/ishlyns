@@ -56,6 +56,8 @@ export const eventType = pgEnum("event_type", [
   "page_view",
   "product_click",
   "newsletter_signup",
+  // Visible time on one page, sent when the visitor leaves it.
+  "engagement",
 ]);
 export const deviceType = pgEnum("device_type", [
   "mobile",
@@ -335,6 +337,8 @@ export const events = pgTable(
       .default("direct"),
     device: deviceType("device").notNull().default("desktop"),
     visitorHash: text("visitor_hash"),
+    /** engagement events only: milliseconds the page was visible. */
+    engagedMs: integer("engaged_ms"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),

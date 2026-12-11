@@ -9,7 +9,8 @@ import {
 } from "./classify";
 
 type EventInput = {
-  type: "page_view" | "product_click" | "newsletter_signup";
+  type: "page_view" | "product_click" | "newsletter_signup" | "engagement";
+  engagedMs?: number | null;
   path: string;
   locale?: "id" | "en" | null;
   productId?: string | null;
@@ -29,6 +30,7 @@ export async function recordEvent(headers: Headers, input: EventInput) {
       productId: input.productId ?? null,
       articleId: input.articleId ?? null,
       referrerSource: input.referrerSource ?? "direct",
+      engagedMs: input.engagedMs ?? null,
       device: classifyDevice(ua),
       visitorHash: anonymousHash("v", clientIp(headers), ua ?? ""),
     });

@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { ApiConnections } from "@/components/admin/api-connections";
 import { AdminPage, AdminPageHeader } from "@/components/admin/page-header";
 import { SettingsForm } from "@/components/admin/settings-form";
 import { adminGetSettings } from "@/lib/db/queries/admin";
@@ -36,6 +37,7 @@ export default async function SettingsPage() {
           searchConsoleTag: s?.searchConsoleTag ?? "",
         }}
       />
+      <ApiConnections />
     </AdminPage>
   );
 }
